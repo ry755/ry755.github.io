@@ -4,10 +4,6 @@ window.Module({
     canvas: (function() { return document.getElementById('canvas'); })(),
     'print': function(str) { document.getElementById('serial').value += str; },
     'onRuntimeInitialized': (function () {
-        this.ccall('remove_disk', null, ['number'], [1]);
-        this.FS.close(this.FS.open("disk1.img", "w+"));
-        this.FS.truncate("disk1.img", 16777216);
-        this.ccall('new_disk', null, ['string', 'number'], ['disk1.img', 1]);
         window.FS = this.FS; // stupid hack?????
         window.ccall = this.ccall; // another stupid hack ????????????????
         document.getElementById("disk1load").onchange = load_file;
