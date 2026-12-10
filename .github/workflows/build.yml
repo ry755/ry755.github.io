@@ -91,14 +91,14 @@ jobs:
           cd fox32os
           make FOX32ASM=`pwd`/../fox32asm
 
-      - name: Build blank.img
+      - name: Build disk1.img
         run: |
           cd fox32os
-          meta/ryfs/ryfs.py -s 16777216 -l userdata create blank.img
+          meta/ryfs/ryfs.py -s 16777216 -l userdata create disk1.img
 
-      - name: Move fox32os.img and blank.img into the root folder
+      - name: Move fox32os.img and disk1.img into the root folder
         run: |
-          cp fox32os/fox32os.img fox32os/blank.img fox32_src/
+          cp fox32os/fox32os.img fox32os/disk1.img fox32_src/
 
       - name: Checkout Emscripten SDK
         uses: actions/checkout@v5
